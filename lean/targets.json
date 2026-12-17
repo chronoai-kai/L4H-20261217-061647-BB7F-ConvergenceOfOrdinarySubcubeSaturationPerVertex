@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-061647-BB7F-ConvergenceOfOrdinarySubcubeSaturationPerVertex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "19a4215021d615231ed004501c2d05a50ff58e759504e00ad11179d3d5f06693",
+      "source": {
+        "revision": "1f2490382857cd0691976f4a9c6a60bea4abc068",
+        "path": "README.md",
+        "sha256": "412679fc06d37faf85d6104e1e2b5cbcf19db1a855eebddb577e5d5b3b2a9f37",
+        "authors": [
+          "Natasha Morrison",
+          "Jonathan A. Noel",
+          "Alex Scott"
+        ],
+        "locator": "Open Problem Garden, node 60002, Question, convergence",
+        "prior_credit": "Morrison, Noel and Scott ask this in Question 4.1."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every fixed $m\\ge2$, does $\\operatorname{sat}(Q_d,Q_m)/2^d$ converge to a finite real limit as $d\\to\\infty$?",
+          "title": "Does the subcube saturation number per vertex converge?",
+          "value": "The limit may depend on the dimension of the forbidden cube."
+        },
+        "zh": {
+          "statement": "对每个固定的 $m\\ge2$，当 $d\\to\\infty$ 时，$\\operatorname{sat}(Q_d,Q_m)/2^d$ 是否收敛到一个有限实数？",
+          "title": "子立方体饱和数与顶点数之比是否收敛？",
+          "value": "极限可以依赖所禁立方体的维数。"
+        }
+      }
+    }
+  }
 }
