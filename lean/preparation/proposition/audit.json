@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "维数二时禁图为四圈，恰有四个不同的顶点。",
+      "clause": "fixed",
+      "conclusion": "范围包括每个固定维数，不将禁图维数随宿主增长。",
+      "definitions": "该维数给出二的相应次幂个词组成的禁图顶点集。",
+      "dependencies": "尾部起点可增大至禁图维数，故小维数不影响结论。",
+      "hypotheses": "下界为二排除禁图本身只是一条边的退化情形。",
+      "nonvacuity": "对任意固定值都有无穷多个不小于它的宿主维数。",
+      "quantifiers": "先任取一个至少为二的禁图维数，再决定后续常数。",
+      "scope_and_credit": "与原文固定禁图维数再令宿主增长的范围相同。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "误差可以任意接近零，绝对偏差相等时不满足严格界。",
+      "clause": "limit",
+      "conclusion": "这是实数序列收敛的完整尾部条件，排除仅有子列收敛。",
+      "definitions": "每个误差给出自然数阈值，此后绝对偏差严格小于它。",
+      "dependencies": "实数距离与绝对值差相同，故无需另行假设单调性。",
+      "hypotheses": "极限不能随误差或宿主维数改变，且必须有限。",
+      "nonvacuity": "正误差域包含任意正整数的倒数，阈值后仍有无穷项。",
+      "quantifiers": "每个固定禁图维数首先选同一个实极限，再量化所有正误差。",
+      "scope_and_credit": "第四节第一问要求收敛，未要求算出该实数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三维顶点数为八而边数为十二，两个分母可区分。",
+      "clause": "normalization",
+      "conclusion": "绝对值内为规范化实商与同一极限的差。",
+      "definitions": "分母为实数二的宿主维数次幂，等于二进制词数。",
+      "dependencies": "有限布尔函数数目由每一位的两个选择相乘得到。",
+      "hypotheses": "底数为正，分母始终非零，分子先转成实数。",
+      "nonvacuity": "正的有限分母使每个有限边数产生确定实商。",
+      "quantifiers": "对每个足够大的维数各取该维数的实际最小边数。",
+      "scope_and_credit": "第十七页按顶点数规范化，与早先的边密度不同。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同维时最少边数为全体边数减一，唯一缺边补全宿主。",
+      "clause": "minimum",
+      "conclusion": "两个可能的最小数互为下界，所以每维分子唯一。",
+      "definitions": "同时指定达到该边数的图及对所有候选的下界。",
+      "dependencies": "有限性保证达到性，反对称性确保数值唯一。",
+      "hypotheses": "候选须不含副本且补任一缺边立即出现副本。",
+      "nonvacuity": "贪心添加安全边至极大，再在非空有限候选中取最小。",
+      "quantifiers": "给定维数存在自然数取值，且其下界比较遍及所有饱和图。",
+      "scope_and_credit": "原文问的是最小值序列，任取一族饱和图无法替代。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7169badb584f628b20816b785f6de7d1860dda17a6a1af2058309722757004f9",
+  "repository": "lean4human/L4H-20261217-061647-BB7F-ConvergenceOfOrdinarySubcubeSaturationPerVertex",
+  "reviewer_operation": "site-review-So1dfdxOahGuzchR2pdVq2iA-UU9-EBCHBtF9AsYmQE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核对第二版第十七页第四节第一问。极限固定在误差与宿主维数之前，分母恰好为宿主顶点数，分子由最少边数的双向定义唯一确定。只要求存在实极限，没有给定极限值。",
+  "source_digest": "412679fc06d37faf85d6104e1e2b5cbcf19db1a855eebddb577e5d5b3b2a9f37",
+  "target_id": "proposition"
+}
