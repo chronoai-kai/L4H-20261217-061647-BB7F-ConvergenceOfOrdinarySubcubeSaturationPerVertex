@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "fixed",
+      "id": "fixed",
+      "lean_fragment": "∀ m : ℕ, 2 ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "converges",
+      "id": "limit",
+      "lean_fragment": "∃ L : ℝ, ∀ ε : ℝ, 0 < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2^d",
+      "id": "normalization",
+      "lean_fragment": "|(r : ℝ) / 2^d - L| < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sat",
+      "id": "minimum",
+      "lean_fragment": "exact600 (cube600 d) (subs600 d m) r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1f2490382857cd0691976f4a9c6a60bea4abc068",
+  "reading": {
+    "en": {
+      "contribution": "The limit may depend on the dimension of the forbidden cube.",
+      "credit": "Morrison, Noel and Scott ask this in Question 4.1.",
+      "motivation": "A bounded sequence may still have distinct accumulation points.",
+      "statement": "For every fixed $m\\ge2$, does $\\operatorname{sat}(Q_d,Q_m)/2^d$ converge to a finite real limit as $d\\to\\infty$?",
+      "title": "Does the subcube saturation number per vertex converge?"
+    },
+    "zh": {
+      "contribution": "极限可以依赖所禁立方体的维数。",
+      "credit": "Morrison、Noel 和 Scott 在第 4.1 问中提出此题。",
+      "motivation": "有界序列仍可能有不同聚点。",
+      "statement": "对每个固定的 $m\\ge2$，当 $d\\to\\infty$ 时，$\\operatorname{sat}(Q_d,Q_m)/2^d$ 是否收敛到一个有限实数？",
+      "title": "子立方体饱和数与顶点数之比是否收敛？"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-061647-BB7F-ConvergenceOfOrdinarySubcubeSaturationPerVertex",
+  "review_scope": {
+    "boundary_cases": "At equal dimensions deleting one edge suffices and two missing edges cannot work. Eventual bounds may start beyond that dimension.",
+    "correspondence": {
+      "conclusion": "For every fixed $m\\ge2$, does $\\operatorname{sat}(Q_d,Q_m)/2^d$ converge to a finite real limit as $d\\to\\infty$?",
+      "correspondence": "A bounded sequence may still have distinct accumulation points. Map both endpoints of each edge of the smaller cube and require every resulting edge to belong to the host. The host vertex set stays fixed even for isolated vertices. Only single additions to the original graph count.",
+      "definitions": "Map both endpoints of each edge of the smaller cube and require every resulting edge to belong to the host. The host vertex set stays fixed even for isolated vertices. Only single additions to the original graph count.",
+      "hypotheses": "For a finite simple graph with edge set $E$, a spanning edge set $F$ is saturated for a family $\\mathcal C$ of forbidden edge sets if it contains none of them but adding any one missing host edge creates one. Write $\\operatorname{sat}$ for the fewest edges in such an $F$. The cube $Q_d$ has binary words of length $d$ as vertices and edges between words differing in exactly one coordinate. Take all edge sets of copies of $Q_m$ in $Q_d$ as $\\mathcal C$. A copy is an injective map of vertices that preserves edges.",
+      "reviewer": "site-review-So1dfdxOahGuzchR2pdVq2iA-UU9-EBCHBtF9AsYmQE",
+      "scope": "Each eventual dimension has an attained minimum r. The real limit is chosen before every tolerance and threshold. There is no requirement that all smaller dimensions have the same limit.",
+      "source_statement": "For every fixed $m\\ge2$, does $\\operatorname{sat}(Q_d,Q_m)/2^d$ converge to a finite real limit as $d\\to\\infty$?"
+    },
+    "dependencies": "Finite sets, cardinality and elementary arithmetic.",
+    "domains": "Finite binary cubes and all injective copies of the smaller cube. The smaller dimension is at least two.",
+    "nonvacuity": "Begin with no edges and greedily add a host edge whenever this creates no forbidden copy. Finiteness gives a saturated spanning subgraph.",
+    "preparer": "site-publication-1f2490382857cd0691976f4a9c6a60bea4abc068",
+    "reviewer": "site-review-So1dfdxOahGuzchR2pdVq2iA-UU9-EBCHBtF9AsYmQE",
+    "source_sha256": "412679fc06d37faf85d6104e1e2b5cbcf19db1a855eebddb577e5d5b3b2a9f37",
+    "target_digest": "19a4215021d615231ed004501c2d05a50ff58e759504e00ad11179d3d5f06693"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Natasha Morrison",
+      "Jonathan A. Noel",
+      "Alex Scott"
+    ],
+    "locator": "Open Problem Garden, node 60002, Question, convergence",
+    "path": "README.md",
+    "prior_credit": "Morrison, Noel and Scott ask this in Question 4.1.",
+    "revision": "1f2490382857cd0691976f4a9c6a60bea4abc068",
+    "sha256": "412679fc06d37faf85d6104e1e2b5cbcf19db1a855eebddb577e5d5b3b2a9f37"
+  },
+  "source_digest": "412679fc06d37faf85d6104e1e2b5cbcf19db1a855eebddb577e5d5b3b2a9f37",
+  "sources": {
+    "README.md": {
+      "sha256": "412679fc06d37faf85d6104e1e2b5cbcf19db1a855eebddb577e5d5b3b2a9f37"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Fintype.Powerset\nimport Mathlib.Data.Finset.Union\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Nat.Choose.Basic\n\nabbrev V600 (d : ℕ) := Fin d → Bool\nabbrev G600 (d : ℕ) := Finset (Finset (V600 d))\n\ndef cube600 (d : ℕ) : G600 d :=\n  Finset.univ.biUnion fun u : V600 d =>\n    (Finset.univ.filter fun v : V600 d =>\n      (Finset.univ.filter fun i => u i ≠ v i).card = 1).image fun v => {u,v}\n\ndef sat600 {α : Type} [DecidableEq α] (E : Finset α)\n    (C : Finset (Finset α)) (F : Finset α) : Prop :=\n  F ⊆ E ∧ (∀ c ∈ C, ¬ c ⊆ F) ∧\n    ∀ e ∈ E, e ∉ F → ∃ c ∈ C, c ⊆ insert e F\n\ndef exact600 {α : Type} [DecidableEq α] (E : Finset α)\n    (C : Finset (Finset α)) (r : ℕ) : Prop :=\n  (∃ F, sat600 E C F ∧ F.card = r) ∧ ∀ F, sat600 E C F → r ≤ F.card\n\ndef copy600 {m d : ℕ} (f : V600 m → V600 d) : G600 d :=\n  (cube600 m).image fun e => e.image f\n\ndef subs600 (d m : ℕ) : Finset (G600 d) :=\n  (Finset.univ.filter fun f : V600 m → V600 d =>\n    (∀ i j, f i = f j → i = j) ∧ copy600 f ⊆ cube600 d).image copy600\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m → ∃ L : ℝ, ∀ ε : ℝ, 0 < ε → ∃ D : ℕ, ∀ d : ℕ, D ≤ d →\n    ∃ r : ℕ, exact600 (cube600 d) (subs600 d m) r ∧ |(r : ℝ) / 2^d - L| < ε",
+    "state": "preparing",
+    "target_digest": "19a4215021d615231ed004501c2d05a50ff58e759504e00ad11179d3d5f06693"
+  },
+  "target_id": "proposition"
+}
