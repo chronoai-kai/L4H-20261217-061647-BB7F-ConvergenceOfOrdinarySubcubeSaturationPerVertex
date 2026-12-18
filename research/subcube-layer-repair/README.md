@@ -1,0 +1,17 @@
+# Repairing the layers of a saturated hypercube
+
+Let $G$ be a $Q_m$-saturated subgraph of $Q_{d+1}$, with $m\ge 2$. Split the cube on one coordinate and project both layers to $Q_d$. Write $F_0,F_1$ for their edge sets and $A$ for the projected set of vertices with a present crossing edge. Put $R=(F_0\mathbin{\triangle}F_1)\cap E(Q_d[A])$. Then
+
+$$
+2\operatorname{sat}(Q_d,Q_m)\le |F_0|+|F_1|+|R|.
+$$
+
+An injective edge-preserving map of $Q_m$ to a hypercube sends each square to a simple four-cycle. A simple four-cycle flips two distinct coordinates alternately, since each flipped coordinate must occur an even number of times and two successive identical flips repeat a vertex. Therefore opposite edges in a square have the same image direction. The parallel edges of any input direction are connected through opposite-edge pairs in squares, by changing the remaining input coordinates one at a time. Each input direction consequently maps to a fixed output direction. These directions are distinct by injectivity at a vertex. The resulting image is the coordinate subcube with exactly these free directions.
+
+Adding a missing edge in $F_0$ completes a copy of $Q_m$ in the full cube. If that copy stays in the layer, the edge already has a witness there. If the copy crosses the split, it contains both crossing edges at the endpoints of the new edge and the parallel edge in $F_1$. All three already belong to $G$. Thus every defect in the first layer lies in $(F_1\setminus F_0)\cap E(Q_d[A])$. The corresponding set for the other layer is disjoint. Each layer is $Q_m$-free because a copy there would also be a copy in $G$. Add a maximal set of permitted repairs while preserving $Q_m$-freeness in each layer. A permitted edge left out must complete a copy by maximality. All existing witnesses persist as edges are added. The bound follows by summing the two resulting layer sizes.
+
+The finite-set repair argument and the cardinality estimate passed Lean 4.35.0 with --trust=0 and the frozen target. The coordinate argument above supplies the hypotheses. Both declarations depend on propext, Classical.choice, and Quot.sound. [Lean source](LayerRepair.lean) · [Frozen target](https://github.com/lean4human/L4H-20261217-061647-BB7F-ConvergenceOfOrdinarySubcubeSaturationPerVertex/blob/aebbf4f466d9ac6c383212792703485146f3993d/lean/targets/proposition/Target.lean)
+
+The Python replay enumerates all edge subsets for $Q_2,Q_3$ and obtains minima 3 and 8. It also directly checks a minimum eight-edge $Q_3$ with all four crossing edges and two complementary matchings as layers. Each layer starts with two edges and requires one addition. The trace bound charges four edges and two suffice. Run **python3 replay_layer_repair.py** to reproduce the counts. [Replay](replay_layer_repair.py)
+
+If $G$ is minimizing, write $q_d=\operatorname{sat}(Q_d,Q_m)/2^d$. The bound gives $q_d\le q_{d+1}+(|R|-|A|)/2^{d+1}$. Controlling the positive part of this correction over dimensions remains open in this approach. The crossing-edge lower bound concerns constructions whose layers are already saturated. [Crossing-edge lower bound](https://github.com/lean4human/L4H-20261217-061647-BB7F-ConvergenceOfOrdinarySubcubeSaturationPerVertex/issues/2#issuecomment-7819277604) · [Source question](https://arxiv.org/pdf/1408.5488v2#page=17)
